@@ -114,6 +114,7 @@ Support Systems: Power, Cooling, Security, Monitoring
 
 ---
 
+
 ## 🧠 Key Concepts Simplified
 
 | Term              | What It REALLY Is                                                         |
@@ -143,3 +144,72 @@ This whole combination of servers, storage, networking, and infrastructure is wh
 [1]: https://www.atlassystems.com/blog/data-center-infrastructure?utm_source=chatgpt.com "What is Data Center Infrastructure? Key Components & Types"
 [2]: https://overmind.tech/types/eks-cluster?utm_source=chatgpt.com "What is a EKS Cluster in AWS? - Overmind"
 [3]: https://www.parkplacetechnologies.com/blog/data-center-network-architecture/?utm_source=chatgpt.com "Data Center Network Architecture - Key Components, Challenges and ..."
+
+
+**EKS cluster architecture** from the data-center level
+
+```
+%% EKS Architecture — Data Center Level
+%% Paste this into a Mermaid renderer
+
+flowchart TD
+    subgraph AWS_Data_Center
+        direction TB
+        
+        subgraph AWS_Managed_Control_Plane["AWS Managed Control Plane"]
+            direction TB
+            API_Server["Kubernetes API Server"]
+            ETCD["etcd (State Store)"]
+            Scheduler["Scheduler"]
+            Controllers["Controllers"]
+        end
+        
+        subgraph Worker_Nodes_Group["Worker Nodes (Your Compute)"]
+            direction TB
+            NodeA["Node A (EC2 / Fargate)"]
+            NodeB["Node B (EC2 / Fargate)"]
+        end
+        
+        Networking["Networking: Switches, Load Balancers"]
+        Storage["Storage: EBS / EFS / S3"]
+        Support["Support Infra: Power, Cooling, Security"]
+    end
+
+    %% Relationships
+    AWS_Managed_Control_Plane -->|Manages| Worker_Nodes_Group
+    Worker_Nodes_Group -->|Runs| Pods["Pods (Containers)"]
+    Networking --> Worker_Nodes_Group
+    Networking --> AWS_Managed_Control_Plane
+    Storage --> Worker_Nodes_Group
+    Storage --> AWS_Managed_Control_Plane
+    Support --> AWS_Data_Center
+
+    %% Labels
+    subgraph Pods_Container["Pods & Containers (Workloads)"]
+        Pods
+    end
+```
+
+---
+
+## 🧠 What This Shows
+
+📌 **AWS Managed Control Plane**
+Runs Kubernetes control components like API Server, etcd, Scheduler, and Controllers — managed by AWS (you *don’t see these VMs*).
+
+📌 **Worker Nodes**
+These are your compute hosts (EC2 or Fargate) where Pods run. You define sizes and autoscaling.
+
+📌 **Pods & Containers**
+The actual workload units — apps/services you deploy.
+
+📌 **Networking**
+Switches, routing, load balancers — connects control plane and worker nodes.
+
+📌 **Storage**
+Block and file storage that pods mount for persistent data.
+
+📌 **Support Infrastructure**
+Physical systems that keep the data center running (power, cooling, security).
+
+---
