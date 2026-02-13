@@ -140,8 +140,6 @@ This whole combination of servers, storage, networking, and infrastructure is wh
 
 ---
 
-If you want a simple diagram of this stack—or how EKS splits responsibilities between AWS and you—I can draw one for you.
-
 [1]: https://www.atlassystems.com/blog/data-center-infrastructure?utm_source=chatgpt.com "What is Data Center Infrastructure? Key Components & Types"
 [2]: https://overmind.tech/types/eks-cluster?utm_source=chatgpt.com "What is a EKS Cluster in AWS? - Overmind"
 [3]: https://www.parkplacetechnologies.com/blog/data-center-network-architecture/?utm_source=chatgpt.com "Data Center Network Architecture - Key Components, Challenges and ..."
